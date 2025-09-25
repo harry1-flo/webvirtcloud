@@ -10,7 +10,7 @@ CMD ["/sbin/my_init"]
 RUN echo 'APT::Get::Clean=always;' >> /etc/apt/apt.conf.d/99AutomaticClean
 
 RUN apt-get update -qqy \
-    && DEBIAN_FRONTEND=noninteractive apt-get -qyy install \
+	&& DEBIAN_FRONTEND=noninteractive apt-get -qyy install \
 	--no-install-recommends \
 	git \
 	python3-venv \
@@ -21,11 +21,13 @@ RUN apt-get update -qqy \
 	nginx \
 	pkg-config \
 	gcc \
+	g++ \
+	build-essential \
 	libldap2-dev \
 	libssl-dev \
 	libsasl2-dev \
 	libsasl2-modules \
-    && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+	&& rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 COPY . /srv/webvirtcloud
 RUN chown -R www-data:www-data /srv/webvirtcloud
@@ -40,7 +42,7 @@ RUN python3 -m venv venv && \
 	chown -R www-data:www-data /srv/webvirtcloud
 
 RUN . venv/bin/activate && \
-    python3 manage.py migrate && \
+	python3 manage.py migrate && \
 	chown -R www-data:www-data /srv/webvirtcloud
 
 # Setup Nginx
